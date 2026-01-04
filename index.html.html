@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Students Help Desk - Online Forms</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+    body{
+      background:#f2f6ff;
+      color:#111;
+      scroll-behavior:smooth;
+    }
+
+    /* Colors */
+    :root{
+      --blue:#0056d6;
+      --dark-blue:#002147;
+      --orange:#ff9800;
+      --green:#0b8b38;
+      --bg-light:#ffffff;
+    }
+
+    /* Simple fade-up animation */
+    @keyframes fadeUp{
+      from{opacity:0;transform:translateY(20px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+
+    /* Top bar */
+    .top-bar{
+      background:var(--dark-blue);
+      color:#fff;
+      padding:6px 15px;
+      font-size:13px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    /* Header / navbar */
+    header{
+      background:linear-gradient(90deg,var(--dark-blue),var(--blue));
+      color:#fff;
+      padding:16px 15px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      position:sticky;
+      top:0;
+      z-index:100;
+    }
+    .logo-text{font-size:26px;font-weight:700;letter-spacing:1px;}
+    .logo-text span{color:#ffd54a;}
+    .tagline{font-size:14px;}
+
+    nav{
+      margin-top:8px;
+    }
+    nav a{
+      color:#fff;
+      text-decoration:none;
+      margin-left:14px;
+      font-size:14px;
+      position:relative;
+      padding-bottom:3px;
+    }
+    nav a::after{
+      content:'';
+      position:absolute;
+      left:0;
+      bottom:0;
+      width:0;
+      height:2px;
+      background:#ffd54a;
+      transition:width .25s;
+    }
+    nav a:hover::after{
+      width:100%;
+    }
+
+    /* Hero */
+    .hero{
+      padding:30px 15px 40px;
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:space-between;
+      align-items:center;
+      background:var(--bg-light);
+      border-bottom:4px solid #ffd54a;
+      animation:fadeUp .6s ease-out;
+    }
+    .hero-left{flex:1 1 340px;padding-right:20px;}
+    .hero-heading{font-size:26px;margin-bottom:10px;color:#1b2a49;}
+    .hero-heading span{color:var(--green);}
+    .hero-sub{font-size:16px;margin-bottom:15px;}
+    .hero-points{list-style:none;margin-bottom:15px;}
+    .hero-points li{margin-bottom:6px;font-size:14px;}
+    .tick{color:var(--green);margin-right:4px;font-weight:700;}
+
+    .cta-box{
+      background:#ffebc5;
+      border-left:5px solid var(--orange);
+      padding:12px 14px;
+      font-size:14px;
+      margin-bottom:15px;
+    }
+    .cta-box strong{color:#e65100;}
+
+    /* Main CTA buttons */
+    .btn-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:4px;
+    }
+    .btn{
+      position:relative;
+      display:inline-block;
+      padding:10px 20px;
+      border-radius:25px;
+      border:none;
+      background:linear-gradient(120deg,#ff5722,#ff9800);
+      color:#fff;
+      font-size:14px;
+      font-weight:600;
+      cursor:pointer;
+      text-decoration:none;
+      overflow:hidden;
+      transition:transform .2s,box-shadow .2s;
+      box-shadow:0 4px 10px rgba(0,0,0,0.25);
+    }
+    .btn::before{
+      content:'';
+      position:absolute;
+      top:0;
+      left:-40%;
+      width:40%;
+      height:100%;
+      background:rgba(255,255,255,0.35);
+      transform:skewX(-20deg);
+      transition:transform .35s;
+    }
+    .btn:hover{
+      transform:translateY(-2px) scale(1.02);
+      box-shadow:0 6px 14px rgba(0,0,0,0.3);
+    }
+    .btn:hover::before{
+      transform:translateX(220%);
+    }
+
+    .btn-outline{
+      background:transparent;
+      border:2px solid #fff;
+      box-shadow:none;
+    }
+    .btn-outline:hover{
+      background:#fff;
+      color:var(--dark-blue);
+    }
+
+    .hero-right{
+      flex:1 1 280px;
+      text-align:center;
+      margin-top:15px;
+    }
+    .hero-card{
+      background:linear-gradient(160deg,var(--blue),#00bcd4);
+      color:#fff;
+      padding:20px 18px;
+      border-radius:12px;
+      box-shadow:0 6px 15px rgba(0,0,0,0.25);
+      max-width:340px;
+      margin:0 auto;
+      animation:fadeUp .6s ease-out .15s both;
+    }
+    .hero-card h3{margin-bottom:10px;font-size:18px;}
+    .hero-card p{font-size:13px;margin-bottom:6px;}
+
+    /* Sections generic */
+    .section{
+      padding:35px 15px;
+      animation:fadeUp .6s ease-out;
+    }
+    .section-title{
+      text-align:center;
+      font-size:22px;
+      margin-bottom:18px;
+      color:#1b2a49;
+    }
+    .section-title span{color:var(--orange);}
+
+    /* Services grid */
+    .services{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:18px;
+    }
+    .service-card{
+      background:var(--bg-light);
+      padding:15px;
+      border-radius:10px;
+      box-shadow:0 3px 8px rgba(0,0,0,0.12);
+      border-top:4px solid var(--blue);
+      transition:transform .2s,box-shadow .2s;
+    }
+    .service-card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 6px 14px rgba(0,0,0,0.18);
+    }
+    .service-card h4{
+      margin-bottom:6px;
+      font-size:16px;
+      color:var(--blue);
+    }
+    .service-card ul{list-style:none;font-size:13px;}
+    .service-card ul li{margin-bottom:4px;}
+
+    /* Steps section */
+    .steps{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:15px;
+    }
+    .step-box{
+      background:#e3f2fd;
+      padding:15px;
+      border-radius:10px;
+      border-left:5px solid var(--blue);
+    }
+    .step-number{
+      font-weight:700;
+      color:var(--blue);
+      margin-bottom:4px;
+    }
+
+    /* Contact section */
+    .contact-wrap{
+      background:var(--bg-light);
+      border-radius:12px;
+      padding:18px 15px;
+      max-width:580px;
+      margin:0 auto;
+      box-shadow:0 4px 12px rgba(0,0,0,0.14);
+      text-align:center;
+    }
+    .contact-wrap p{font-size:14px;margin-bottom:12px;}
+    .contact-info{
+      margin:10px 0;
+      font-size:16px;
+      font-weight:600;
+    }
+
+    footer{
+      background:var(--dark-blue);
+      color:#fff;
+      text-align:center;
+      padding:14px 10px;
+      font-size:13px;
+      margin-top:10px;
+    }
+
+    @media (max-width:700px){
+      header{flex-direction:column;align-items:flex-start;}
+      nav{margin-top:10px;}
+      .hero{flex-direction:column;}
+      .hero-left{padding-right:0;margin-bottom:10px;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <span>📍 Meerut, Uttar Pradesh</span>
+    <span>समय पर और सही तरीके से काम</span>
+  </div>
+
+  <!-- HEADER + NAV -->
+  <header>
+    <div>
+      <div class="logo-text">✨ STUDENTS <span>HELP DESK</span> ✨</div>
+      <div class="tagline">अब हर Online Student का काम होगा आसान</div>
+    </div>
+
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-left">
+      <h1 class="hero-heading">अब हर <span>Online Form</span> की टेंशन खत्म!</h1>
+      <p class="hero-sub">घर बैठे सभी तरह के education और government forms भरवाने की सुविधा।</p>
+
+      <ul class="hero-points">
+        <li><span class="tick">✔</span> Exam Form / Back / ATKT</li>
+        <li><span class="tick">✔</span> Scholarship Form & Correction</li>
+        <li><span class="tick">✔</span> Admission से जुड़ा Online Work</li>
+        <li><span class="tick">✔</span> Delhi Police, UP Police, अन्य Govt. Forms</li>
+      </ul>
+
+      <div class="cta-box">
+        🏠 घर बैठे सुविधा उपलब्ध | ⏰ <strong>समय पर</strong> और सही तरीके से काम किया जाता है
+      </div>
+
+      <div class="btn-row">
+        <!-- Tap / action buttons -->
+        <a class="btn" href="https://wa.me/916398849168" target="_blank">📱 WhatsApp पर बात करें</a>
+        <a class="btn btn-outline" href="#services">हमारी सेवाएँ देखें</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-card">
+        <h3>Online Students के लिए Special Help Desk</h3>
+        <p>Form fill‑up, upload, payment और print की पूरी help।</p>
+        <p>Experience staff और secure data handling।</p>
+        <p>सिर्फ ज़रूरी documents भेजें, बाकी काम हम करेंगे।</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <h2 class="section-title"><span>हमारी</span> सेवाएँ</h2>
+
+    <div class="services">
+      <div class="service-card">
+        <h4>College / University Work</h4>
+        <ul>
+          <li>Online exam form भरना</li>
+          <li>Back / ATKT / Improvement form</li>
+          <li>Admit card download & print</li>
+          <li>Result check & PDF save</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <h4>Scholarship & Correction</h4>
+        <ul>
+          <li>Fresh scholarship registration</li>
+          <li>Renewal / correction request</li>
+          <li>Document upload & e‑sign help</li>
+          <li>Status check और print</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <h4>Admission & Counseling</h4>
+        <ul>
+          <li>Online admission form</li>
+          <li>Choice filling support</li>
+          <li>Document verification upload</li>
+          <li>Fee payment support</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <h4>Government Forms</h4>
+        <ul>
+          <li>Delhi Police / UP Police form</li>
+          <li>अन्य govt. vacancy forms</li>
+          <li>SSC / Railway / Bank forms</li>
+          <li>Admit card, result & print</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS / HOW IT WORKS -->
+  <section class="section" id="process">
+    <h2 class="section-title"><span>कैसे</span> काम करता है?</h2>
+
+    <div class="steps">
+      <div class="step-box">
+        <div class="step-number">Step 1</div>
+        <p>WhatsApp या call पर contact करें और बताएं कौन‑सा form भरवाना है।</p>
+      </div>
+      <div class="step-box">
+        <div class="step-number">Step 2</div>
+        <p>Important documents की clear photo भेजें और basic details बताएं।</p>
+      </div>
+      <div class="step-box">
+        <div class="step-number">Step 3</div>
+        <p>हम form fill‑up, upload और payment कर के आपको status भेज देंगे।</p>
+      </div>
+      <div class="step-box">
+        <div class="step-number">Step 4</div>
+        <p>Admit card / receipt / print आप WhatsApp या email पर तुरंत पा सकते हैं।</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <h2 class="section-title"><span>Contact</span> / Booking</h2>
+
+    <div class="contact-wrap">
+      <p>कोई भी exam, scholarship या police form भरवाने के लिए सीधे contact करें।</p>
+
+      <div class="contact-info">
+        📞 Call / WhatsApp: <span>6398849168</span>
+      </div>
+
+      <div class="btn-row" style="justify-content:center;">
+        <a class="btn" href="https://wa.me/916398849168" target="_blank">📱 अभी WhatsApp करें</a>
+        <a class="btn btn-outline" href="tel:+916398849168">📞 सीधे कॉल करें</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    ⭐ Students की हर ज़रूरत – एक ही जगह ⭐<br/>
+    © 2026 Students Help Desk
+  </footer>
+
+</body>
+</html>
